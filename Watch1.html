@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Are You My Baby?</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #fdf6e3; /* cream */
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-content {
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff69b4;
+        }
+
+        .buttons button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 15px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #yes {
+            background-color: #ffb6c1;
+        }
+
+        #hellyes {
+            background-color: #ff69b4;
+            color: white;
+        }
+
+        #no {
+            position: fixed;
+            background-color: #fff0f5;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        /* 🌸 FLOWER FIELD */
+        .flower-field {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, #f8c8dc 0%, #fdf6e3 70%);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            bottom: 0;
+        }
+
+        .result-screen {
+            font-size: 2.5rem;
+            color: #ff1493;
+        }
+
+        .restart-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 20px;
+            border: none;
+            background-color: #ffb6c1;
+            cursor: pointer;
+        }
+
+        /* 🌸 Falling animation */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="main-content">
+        <h1>Are You My Baby? 💖</h1>
+
+        <div class="buttons">
+            <button id="yes">Yes</button>
+            <button id="hellyes">Hell Yes</button>
+        </div>
+    </div>
+
+    <button id="no">No :)</button>
+
+    <!-- 🌸 FLOWER FIELD -->
+    <div class="flower-field" id="flowerField"></div>
+
+<script>
+
+let noButton = document.getElementById("no");
+let yesButton = document.getElementById("yes");
+let hellYesButton = document.getElementById("hellyes");
+let flowerField = document.getElementById("flowerField");
+
+let attempts = 0;
+let hellYesScale = 1;
+
+// 🌸 Create flower field dynamically
+function createFlowers() {
+    const flowers = ["🌸","🌼","🌷","🌺","🌻","💮"];
+    for (let i = 0; i < 40; i++) {
+        let flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerText = flowers[Math.floor(Math.random()*flowers.length)];
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.fontSize = (30 + Math.random()*30) + "px";
+        flowerField.appendChild(flower);
+    }
+}
+
+createFlowers();
+
+// place NO randomly on load
+moveNoButton();
+
+function moveNoButton() {
+    let maxX = window.innerWidth - noButton.offsetWidth;
+    let maxY = window.innerHeight - noButton.offsetHeight;
+
+    let randomX = Math.random() * maxX;
+    let randomY = Math.random() * maxY;
+
+    noButton.style.left = randomX + "px";
+    noButton.style.top = randomY + "px";
+}
+
+// YES CLICK
+yesButton.onclick = function() {
+    document.body.innerHTML = `
+        <div class="result-screen">
+            MORE PASSION 🔥 MORE ENERGY 💃
+            <br>
+            <button class="restart-btn" onclick="location.reload()">Start Over</button>
+        </div>
+    `;
+};
+
+// HELL YES CLICK
+hellYesButton.onclick = function() {
+
+    document.body.innerHTML = `
+        <div class="result-screen">
+            THAT'S LIKE MY BOY 😽💖✨
+            <br>
+            <button class="restart-btn" onclick="location.reload()">Start Over</button>
+        </div>
+    `;
+
+    launchConfetti();
+};
+
+// NO button runs away
+noButton.addEventListener("mouseenter", function() {
+
+    attempts++;
+    moveNoButton();
+
+    hellYesScale += 0.25;
+    hellYesButton.style.transform = "scale(" + hellYesScale + ")";
+
+    if (attempts >= 3) {
+        alert("Don't be a potty man 😤💗");
+    }
+});
+
+noButton.addEventListener("click", function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+
+// 🌸 PRETTY CONFETTI (hearts + petals)
+function launchConfetti() {
+
+    const pieces = ["💖","💗","🌸","✨","💕"];
+
+    for (let i = 0; i < 60; i++) {
+
+        let confetti = document.createElement("div");
+
+        confetti.innerText = pieces[Math.floor(Math.random()*pieces.length)];
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.fontSize = (20 + Math.random()*20) + "px";
+        confetti.style.animation = "fall 3s linear forwards";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
